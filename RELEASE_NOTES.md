@@ -1,17 +1,15 @@
-# v1.2.2 - Wait for Proton VPN before starting Discord
+# v1.2.3 - Start Discord through GoodbyeDPI when the VPN is down
 
 ## Türkçe
 
-- Discord artık Proton VPN'in bağlandığı görülmeden başlatılmaz. Başlatıcı en fazla 180 saniye bekler; VPN'in geç bağlanması artık "Discord güncelleme sunucusuna ulaşamadı" hatasına yol açmaz.
-- VPN bu sürede bağlanmazsa Discord açılmaz ve hata penceresi gösterilir. Bu nedenle Discord artık VPN bağlantısı olmadan bu başlatıcıyla açılamaz.
-- Proton VPN hâlâ bağlanırken gereksiz "bağlantıyı kesip yeniden bağlanın" penceresi artık çıkmaz.
+- Proton VPN bağlı değilse başlatıcı hemen GoodbyeDPI'ın (`goodbyedpi.exe`) çalışıp çalışmadığına bakar. Çalışıyorsa Discord VPN olmadan açılır. GoodbyeDPI hem `.cmd` dosyasıyla hem servis olarak çalıştırıldığında algılanır.
+- İkisi de yoksa başlatıcı en fazla 60 saniye bekler (önceden 180). Bu sürede VPN bağlanırsa ya da GoodbyeDPI açılırsa Discord hemen başlar; aksi halde hata penceresi gösterilir.
 - Roblox VPN eşitlemesi ve `-CheckOnly` eskisi gibi beklemeden çalışır.
-- 1.2.1 kullanıcıları bu sürümü otomatik alır.
+- 1.2.2 kullanıcıları bu sürümü otomatik alır.
 
 ## English
 
-- Discord no longer starts until Proton VPN is seen connected. The launcher waits up to 180 seconds, so a slow VPN connection no longer causes the "could not reach the Discord update server" error.
-- If the VPN does not connect in that time, Discord stays closed and an error dialog is shown. As a result, this launcher can no longer open Discord without a VPN connection.
-- The unnecessary "disconnect and reconnect" dialog no longer appears while Proton VPN is still connecting.
+- When Proton VPN is not connected, the launcher immediately checks whether GoodbyeDPI (`goodbyedpi.exe`) is running. If it is, Discord starts without the VPN. GoodbyeDPI is detected whether it runs from a `.cmd` file or as a service.
+- If neither is available, the launcher waits up to 60 seconds (was 180). Discord starts as soon as the VPN connects or GoodbyeDPI starts; otherwise an error dialog is shown.
 - Roblox VPN sync and `-CheckOnly` still run without waiting.
-- 1.2.1 users receive this release automatically.
+- 1.2.2 users receive this release automatically.
