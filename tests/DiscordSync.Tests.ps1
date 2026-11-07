@@ -130,14 +130,22 @@ foreach ($edition in @('Standard', 'Developer-Equicord')) {
         if ($warnings.Count -ne 1) { throw 'A tunnel still connecting must not ask the user to reconnect.' }
 
         # Sequence from a real failure: Proton connected seconds after the launcher gave up and started Discord.
-        $tunnelStayedDown = $false
-        try { Wait-ProtonConnected -TimeoutSeconds 1 }
-        catch {
-            if ($_.Exception.Message -notlike 'Proton VPN 1 saniye icinde baglanmadi*') { throw }
-            $tunnelStayedDown = $true
+        $tunnelStayedDown = & {
+            function Get-Process { param($Name, $ErrorAction) }
+            try { Wait-ProtonConnected -TimeoutSeconds 1; $false }
+            catch {
+                if ($_.Exception.Message -notlike 'Proton VPN 1 saniye icinde baglanmadi*') { throw }
+                $true
+            }
         }
         if (-not $tunnelStayedDown) { throw 'Discord must not start while the tunnel is down.' }
         & {
+            function Get-Process { param($Name, $ErrorAction) if ($Name -eq 'goodbyedpi') { [pscustomobject]@{ Name = 'goodbyedpi' } } }
+            $warnings = @(Wait-ProtonConnected -TimeoutSeconds 1 3>&1)
+            if ($warnings.Count -ne 1) { throw 'A running GoodbyeDPI must let Discord start without the tunnel.' }
+        }
+        & {
+            function Get-Process { param($Name, $ErrorAction) }
             function Start-Sleep {
                 param($Seconds)
                 [IO.File]::AppendAllText($script:testProtonLog, "2026-10-20T08:00:03.000Z | INFO  | CONN.CONNECT:TRIGGER | [CONNECTION_PROCESS] Status updated to Connected. Connected to server US-MA#193 | {}`r`n")

@@ -452,7 +452,7 @@ function Wait-ProtonReconnect {
 }
 
 function Wait-ProtonConnected {
-    param([int]$TimeoutSeconds = 180)
+    param([int]$TimeoutSeconds = 60)
 
     if ($WhatIfPreference) { return }
 
@@ -468,8 +468,13 @@ function Wait-ProtonConnected {
             if ($announced) { Write-Host '[VPN] Proton VPN baglandi.' -ForegroundColor Green }
             return
         }
+        # GoodbyeDPI (cmd or service) runs as goodbyedpi.exe and unblocks Discord without the VPN.
+        if (Get-Process -Name 'goodbyedpi' -ErrorAction SilentlyContinue) {
+            Write-Warning 'Proton VPN bagli degil; GoodbyeDPI acik oldugu icin Discord VPN olmadan baslatiliyor.'
+            return
+        }
         if ([DateTime]::UtcNow -ge $deadline) {
-            throw "Proton VPN $TimeoutSeconds saniye icinde baglanmadi; Discord baslatilmadi. Proton VPN'e baglanip baslaticiyi tekrar calistirin."
+            throw "Proton VPN $TimeoutSeconds saniye icinde baglanmadi ve GoodbyeDPI acik degil; Discord baslatilmadi. Proton VPN'e baglanin ya da GoodbyeDPI'i acip baslaticiyi tekrar calistirin."
         }
         if (-not $announced) {
             Write-Host '[VPN] Discord icin Proton VPN baglantisi bekleniyor...' -ForegroundColor Yellow
