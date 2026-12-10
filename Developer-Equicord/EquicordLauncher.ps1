@@ -161,6 +161,21 @@ function Get-ExternalOutput {
     }
 }
 
+function Sync-PnpmVersion {
+    $packageJson = Get-Content -LiteralPath (Join-Path $repoPath 'package.json') -Raw | ConvertFrom-Json
+    if ([string]$packageJson.packageManager -notmatch '^pnpm@([^+]+)') {
+        return
+    }
+    $requiredVersion = $Matches[1].Trim()
+    # pnpm prints its version mismatch warning before the version, so take the last line.
+    $installedVersion = ((Get-ExternalOutput -Command 'pnpm.cmd' -Arguments @('--version')) -split "`n")[-1].Trim()
+    if ($installedVersion -eq $requiredVersion) {
+        return
+    }
+    Write-Host "pnpm $installedVersion kurulu, Equicord $requiredVersion istiyor; guncelleniyor." -ForegroundColor Yellow
+    Invoke-External -Command 'npm.cmd' -Arguments @('install', '-g', "pnpm@$requiredVersion")
+}
+
 function Assert-RepositoryReady {
     param([Parameter(Mandatory = $true)][string]$RepositoryPath)
 
@@ -551,7 +566,7 @@ try {
     }
 
     Write-Step "Ortam kontrol ediliyor"
-    foreach ($commandName in @('git.exe', 'pnpm.cmd')) {
+    foreach ($commandName in @('git.exe', 'pnpm.cmd', 'npm.cmd')) {
         if (-not (Get-Command $commandName -ErrorAction SilentlyContinue)) {
             throw "Gerekli komut bulunamadi: $commandName"
         }
@@ -607,6 +622,9 @@ try {
         ($state.LastSuccessfulBuildHead -ne $buildFingerprint) -or
         (-not [string]::IsNullOrWhiteSpace($workingTreeStatus)) -or
         (-not (Test-Path -LiteralPath $patcherArtifact -PathType Leaf))
+
+    Write-Step "pnpm surumu kontrol ediliyor"
+    Sync-PnpmVersion
 
     Write-Step "Derleme kontrol ediliyor"
     if ($needsBuild) {

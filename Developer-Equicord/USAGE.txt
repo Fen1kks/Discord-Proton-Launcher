@@ -53,6 +53,8 @@ WHAT DOES IT DO?
   rewritten, so your fork can be pushed to GitHub safely.
 - Detects changes in src/userplugins too (its own Git HEAD and status when it is
   a repository, file times otherwise).
+- Reads the pnpm version Equicord pins in package.json (packageManager) and
+  installs it with npm install -g when yours differs.
 - Runs pnpm install --frozen-lockfile and pnpm build when the last successful
   build no longer matches the current source.
 - Checks and repairs Equicord injection after Discord updates.

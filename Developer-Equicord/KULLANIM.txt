@@ -53,6 +53,8 @@ NE YAPAR?
   yeniden yazılmaz, bu yüzden fork'unuzu GitHub'a güvenle push edebilirsiniz.
 - src/userplugins klasöründeki değişiklikleri de algılar (kendi Git reposu
   varsa HEAD ve status, yoksa dosya tarihleri).
+- Equicord'un package.json dosyasında istediği pnpm sürümünü (packageManager)
+  okur; kurulu sürüm farklıysa npm install -g ile o sürümü kurar.
 - Son başarılı build değişmişse pnpm install --frozen-lockfile ve pnpm build
   çalıştırır.
 - Discord güncellemesinden sonra Equicord enjeksiyonunu kontrol edip onarır.
