@@ -1,15 +1,17 @@
-# v1.2.4 - Install the pnpm version Equicord needs before building
+# v1.2.5 - Fix pnpm errors when Equicord changes its pnpm version
 
 ## Türkçe
 
-- Developer-Equicord başlatıcısı artık derlemeden önce Equicord'un `package.json` dosyasındaki `packageManager` satırını okur. Kurulu pnpm sürümü farklıysa önce `npm install -g pnpm@<sürüm>` ile doğru sürümü kurar.
-- Equicord yeni bir pnpm sürümüne geçtiğinde görülen `ERR_PNPM_INVALID_SELECTOR` gibi kurulum hataları artık oluşmaz.
+- Equicord yeni bir pnpm sürümüne geçtiğinde Developer-Equicord başlatıcısı `This project is configured to use ... of pnpm` uyarısıyla duruyordu. Artık doğru pnpm sürümünü kurup devam eder.
+- Equicord'un `pnpm-lock.yaml` dosyası eski pnpm sürümünü gösterdiğinde oluşan `ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE` hatası düzeltildi. Equicord'un bağımlılıkları yine kilit dosyasına göre kurulur.
+- Bir komut başarısız olursa hata mesajı artık komutun kendi hata metnini de gösterir.
 - Standard sürümde değişiklik yoktur.
-- 1.2.3 kullanıcıları bu sürümü otomatik alır.
+- 1.2.4 kullanıcıları bu sürümü otomatik alır.
 
 ## English
 
-- The Developer-Equicord launcher now reads `packageManager` from Equicord's `package.json` before building. When the installed pnpm version differs, it first installs the right one with `npm install -g pnpm@<version>`.
-- Install errors such as `ERR_PNPM_INVALID_SELECTOR`, seen when Equicord moves to a newer pnpm, no longer happen.
+- When Equicord moved to a new pnpm version, the Developer-Equicord launcher stopped on the `This project is configured to use ... of pnpm` warning. It now installs the right pnpm version and continues.
+- Fixed the `ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE` error, seen when Equicord's `pnpm-lock.yaml` still lists the older pnpm version. Equicord's dependencies are still installed from the lockfile.
+- When a command fails, the error message now includes the command's own error text.
 - The Standard edition is unchanged.
-- 1.2.3 users receive this release automatically.
+- 1.2.4 users receive this release automatically.
