@@ -11,6 +11,13 @@ foreach ($definition in $ast.FindAll({ param($node) $node -is [Management.Automa
         . ([scriptblock]::Create($definition.Extent.Text))
     }
 }
+$output = Get-ExternalOutput -Command 'cmd.exe' -Arguments @('/c', 'echo warning 1>&2& echo 1.2.3')
+if ($output -ne '1.2.3') { throw "A stderr warning leaked into the output: $output" }
+if ((Get-ExternalOutput -Command 'cmd.exe' -Arguments @('/c', 'exit 0')) -ne '') { throw 'Silent command must return an empty string.' }
+$message = ''
+try { $null = Get-ExternalOutput -Command 'cmd.exe' -Arguments @('/c', 'echo broken 1>&2& exit 3') }
+catch { $message = $_.Exception.Message }
+if ($message -notlike '*cikis kodu 3*broken*') { throw "Failure lost its exit code or stderr: $message" }
 $source = [IO.File]::ReadAllText($LauncherPath)
 $guardPosition = $source.IndexOf('    Assert-RepositoryReady -RepositoryPath $repoPath')
 if ($guardPosition -lt 0 -or $guardPosition -gt $source.IndexOf('    if ($CheckOnly)') -or $guardPosition -gt $source.IndexOf('    Write-Step "Discord kapatiliyor"')) {

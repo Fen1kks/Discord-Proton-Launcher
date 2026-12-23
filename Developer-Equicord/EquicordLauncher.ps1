@@ -9,6 +9,9 @@ param(
 
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
+# Sync-PnpmVersion handles the pinned version. Without this, pnpm rewrites pnpm-lock.yaml, or fails with
+# --frozen-lockfile, whenever Equicord bumps packageManager without updating the lockfile.
+$env:pnpm_config_pm_on_fail = 'ignore'
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repoPath = $null
@@ -147,12 +150,14 @@ function Get-ExternalOutput {
     }
 
     try {
-        $output = & $Command @Arguments 2>&1
+        # With 'Stop', Windows PowerShell 5.1 turns any redirected stderr line, even a warning, into a fatal error.
+        $ErrorActionPreference = 'Continue'
+        $stdout, $stderr = @(& $Command @Arguments 2>&1).Where({ $_ -isnot [Management.Automation.ErrorRecord] }, 'Split')
         $nativeExitCode = $LASTEXITCODE
         if ($nativeExitCode -ne 0) {
-            throw "Komut basarisiz oldu (cikis kodu $nativeExitCode): $Command $($Arguments -join ' ')"
+            throw "Komut basarisiz oldu (cikis kodu $nativeExitCode): $Command $($Arguments -join ' ') $($stderr -join ' ')".Trim()
         }
-        return (($output | Out-String).Trim())
+        return (($stdout | Out-String).Trim())
     }
     finally {
         if ($WorkingDirectory) {
@@ -167,8 +172,7 @@ function Sync-PnpmVersion {
         return
     }
     $requiredVersion = $Matches[1].Trim()
-    # pnpm prints its version mismatch warning before the version, so take the last line.
-    $installedVersion = ((Get-ExternalOutput -Command 'pnpm.cmd' -Arguments @('--version')) -split "`n")[-1].Trim()
+    $installedVersion = Get-ExternalOutput -Command 'pnpm.cmd' -Arguments @('--version')
     if ($installedVersion -eq $requiredVersion) {
         return
     }
