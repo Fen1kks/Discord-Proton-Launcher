@@ -2,96 +2,186 @@
 
 [![Release downloads](https://img.shields.io/github/downloads/Fen1kks/Discord-Proton-Launcher/total?label=downloads)](https://github.com/Fen1kks/Discord-Proton-Launcher/releases)
 
-The counter shows release asset downloads, including repeat downloads and automatic updates; it is not a unique user count.
+[Türkçe](./README.tr.md)
 
-An unofficial Windows launcher that keeps Discord's Proton VPN split-tunneling
-application path synchronized when Discord moves to a new versioned `app-*`
-directory. Both editions also support optional Roblox path synchronization after
-Roblox updates.
+Whenever Discord updates, its entry in Proton VPN's app list goes out of date and
+Discord stops using the VPN. This launcher keeps that entry current: open Discord
+with it instead of the usual shortcut, and it takes care of the rest. It can do the
+same for Roblox.
 
-This project is not affiliated with Proton AG, Discord, Roblox Corporation, or Equicord. It edits an
-internal Proton VPN settings file, so a future Proton VPN update may require a
-compatibility update. A timestamped backup is created before every settings
-change.
+- [Which package do I need?](#which-package-do-i-need)
+- [Setup](#setup)
+- [Everyday use](#everyday-use)
+- [Roblox](#roblox)
+- [Updates](#updates)
+- [Developer-Equicord](#developer-equicord)
+- [Troubleshooting](#troubleshooting)
+- [Privacy](#privacy)
 
-## Which edition should I use?
+## Which package do I need?
 
-### Standard — recommended for most users
+| Your situation | Package |
+| --- | --- |
+| I use regular Discord | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| I use Equicord but do not change its source code | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| I only want this for Roblox | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| I build my own Equicord fork from source | [Developer-Equicord](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Developer-Equicord.zip) |
 
-Use [`Standard`](./Standard) if you:
+If you are unsure, download **Standard**.
 
-- use regular Discord; or
-- use Equicord normally but do not modify or build its source code.
+## Setup
 
-Equicord already handles normal Equicord updates. Standard manages Discord's
-versioned executable path and Proton VPN synchronization, with optional Roblox
-support.
+You need Windows 10 or 11, the Discord desktop app, and Proton VPN with your account
+signed in. Discord is not needed if you only use the Roblox tool.
 
-### Developer-Equicord — custom forks only
+### 1. Set up Proton VPN
 
-Use [`Developer-Equicord`](./Developer-Equicord) only if you:
+You only need to do this once:
 
-- modify Equicord source code;
-- maintain a personal Equicord fork;
-- build and inject Equicord from source; and
-- want to merge upstream Equicord changes into your custom commits.
+1. In Proton VPN, open **Settings > Split Tunneling** and turn it on.
+2. Choose **Only included apps go through VPN**.
+3. Add Discord to the app list. The file is here:
 
-This edition adds configurable upstream fetch/merge, dependency installation,
-build, injection repair, and the same Proton VPN path synchronization.
+   ```text
+   %LocalAppData%\Discord\app-*\Discord.exe
+   ```
 
-> If you are unsure, use Standard.
+   The `app-*` folder name contains Discord's version number. Do not add the
+   `Update.exe` file from the folder above it.
 
-## Optional Roblox support
+### 2. Set up the launcher
 
-Both editions include `RobloxVpnSync.bat`. It selects the newest
-`RobloxPlayerBeta.exe` under `%LocalAppData%\Roblox\Versions` using numeric
-executable version metadata and adds or updates its Proton VPN entry. Split
-tunneling must be enabled in inverse mode (only listed applications use VPN).
+1. Extract the ZIP to a permanent folder. Keep all the files together.
+2. Connect to Proton VPN.
+3. Double-click `DiscordLauncher.bat`. If Discord is open, it closes and reopens.
+4. When the window shows `[TAMAM]` ("done"), setup is complete.
 
-Run it after Roblox finishes updating, before joining a game. Use
-`RobloxVpnSync.bat -WhatIf` for a read-only check. It does not launch Roblox or
-watch for updates in the background. When a path changes, settings are backed up
-and the Proton client is restarted if it was running.
+Do not run the files as administrator. Windows may show a warning the first time.
+The launcher's own messages are in Turkish.
 
-Discord launchers also refresh an existing Roblox entry in Proton. An absent
-Roblox installation does not prevent Discord synchronization.
+## Everyday use
 
-### Which file should I run?
+| File | When to use it |
+| --- | --- |
+| `DiscordBaslat.vbs` | To open Discord every day. Shows no window. |
+| `DiscordLauncher.bat` | For first-time setup or when something goes wrong. Shows progress and errors. |
+| `RobloxVpnSync.bat` | After Roblox updates, before you join a game. |
+| `GuncellemeleriDenetle.bat` | To install a new launcher version without waiting. |
 
-| What you use | File | Behavior |
-| --- | --- | --- |
-| Discord / regular Equicord | `Standard/DiscordLauncher.bat` | Starts Discord and refreshes its VPN path; also refreshes Roblox if already listed in Proton. |
-| Custom Equicord fork | `Developer-Equicord/EquicordLauncher.bat` | Runs the developer workflow with the same VPN path synchronization. |
-| Roblox only | `Standard/RobloxVpnSync.bat` | Adds or refreshes the Roblox VPN path; does not require or launch Discord. |
+The Developer-Equicord package has `EquicordLauncher.bat` instead of `DiscordLauncher.bat`.
 
-If you do not use Roblox, keep using your existing Discord launcher. Roblox is
-not required, and the Discord launcher does not add it to Proton automatically.
-Keep `RobloxVpnSync.bat` and `vpn_sync.ps1` together in the same package folder.
-The standalone Roblox command does not require the developer tools either.
+Proton VPN must be connected when you open Discord. If it is not, the launcher waits for
+about a minute and then stops without opening Discord. If you use GoodbyeDPI and it is
+running, Discord opens without the VPN.
 
-Version folders have hashed names. Selection uses the executable's numeric file
-version, then the folder modification time to break ties; folders without
-`RobloxPlayerBeta.exe` are skipped.
+Proton VPN may restart after a Discord update. If a window titled
+**Proton VPN - Yeniden baglanin** appears, disconnect and reconnect in Proton VPN
+first, then press **OK**.
 
-## Discord launcher requirements
+### Desktop and taskbar shortcut
 
-- Windows 10 or 11
-- Standard Discord desktop installation
-- Proton VPN for Windows with Split Tunneling enabled in Include mode
-- The current `app-*\Discord.exe` added to Proton VPN at least once
+1. Right-click the desktop and choose **New > Shortcut**.
+2. Enter this location, using your own folder path:
 
-Developer-Equicord additionally requires Git, Node.js 22+, pnpm, and a local
-Equicord Git fork with an upstream remote.
+   ```text
+   C:\Windows\System32\wscript.exe "C:\PACKAGE-FOLDER\DiscordBaslat.vbs"
+   ```
 
-Turkish documentation: [`README.tr.md`](./README.tr.md)
+3. Name the shortcut `Discord`.
+4. For the Discord icon, open **Properties > Change Icon** and select
+   `%LocalAppData%\Discord\Update.exe`.
+5. Right-click the shortcut, pin it to the taskbar, and unpin the old Discord icon.
 
-## Privacy and safety
+If you move the package folder, update the path in the shortcut too.
 
-The scripts run locally and do not upload account data. Never attach Proton VPN
-`UserSettings*.json` files or their backups to a GitHub issue: these files may
-contain account and connection information. Logs can contain local Windows paths
-and usernames, so redact them before sharing.
+## Roblox
 
-## Automatic launcher updates
+Skip this section if you do not use Roblox.
 
-Starting with 1.1.0, BAT/VBS launchers check for stable releases once a day and activate verified updates while preserving settings and shortcuts. Existing users need to download the updater-enabled package once. See [update behavior and publishing](./UPDATING.md).
+After Roblox finishes updating and before you join a game, double-click
+`RobloxVpnSync.bat`. It adds Roblox to the Proton VPN list or refreshes its entry, but
+does not open the game. Split tunneling must be set up as described above.
+
+Once Roblox is on the list, its entry is also refreshed each time you open Discord with
+this launcher. If it is not on the list, the Discord launcher will not add it.
+
+## Updates
+
+**Automatic:** When you open the launcher, it looks for a new version at most once a day
+and installs it if there is one. Nothing runs in the background.
+
+**To update right away:** Double-click `GuncellemeleriDenetle.bat`. It installs a new
+version immediately if one is available and shows the result. It does not open Discord
+or Roblox.
+
+Your settings and shortcuts are kept. If an update fails, you stay on your current
+version. Do not delete the `.updates` folder or the original files in the package folder.
+
+If your version is older than 1.1.0, download the new package manually once. Use the
+package links above, not GitHub's **Code > Download ZIP**. Details:
+[UPDATING.md](./UPDATING.md).
+
+## Developer-Equicord
+
+This package is only for people who build their own Equicord fork from source. You also
+need Git, Node.js 22 or newer, pnpm, and a local copy of your fork with a remote that
+points to the main Equicord repository.
+
+1. Set up Proton VPN [as described above](#1-set-up-proton-vpn).
+2. Run `EquicordLauncher.bat`.
+3. When asked, enter your fork's folder, the remote name and the branch name. The
+   defaults for the last two are `upstream` and `main`.
+
+Each time you open it, the launcher brings new Equicord changes into your fork, builds if
+needed, repairs Equicord's connection to Discord and opens Discord. It never pushes
+anything to GitHub.
+
+- **If there is a conflict:** The merge is undone, Discord opens with your previous code
+  and you see a warning. Resolve the conflict in your own repository.
+- **To change the repository, remote or branch:** Delete `launcher-config.json` and run the
+  launcher again.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Discord does not open with `DiscordBaslat.vbs` | Run your package's `DiscordLauncher.bat` or `EquicordLauncher.bat` and read the message. |
+| Split Tunneling is off or in the wrong mode | Check your [Proton VPN settings](#1-set-up-proton-vpn). |
+| Discord did not open because Proton VPN was not connected | Connect Proton VPN or start GoodbyeDPI, then run the launcher again. |
+| Discord cannot reach its update server | Disconnect and reconnect Proton VPN, then run the launcher again. |
+| The launcher is already running (`zaten calisiyor`) | Wait for the earlier launch to finish, then try again. |
+| Roblox is not using the VPN | Close Roblox, run `RobloxVpnSync.bat`, then open the game again. |
+
+To check your setup without changing anything, open a terminal in the package folder and
+run the matching command:
+
+```powershell
+.\DiscordLauncher.bat -CheckOnly
+```
+
+```powershell
+.\EquicordLauncher.bat -CheckOnly
+```
+
+```powershell
+.\RobloxVpnSync.bat -WhatIf
+```
+
+The last 5 Discord launcher logs are in the package's `logs` folder. If the problem
+continues, [report it on GitHub](https://github.com/Fen1kks/Discord-Proton-Launcher/issues).
+
+## Privacy
+
+The launcher runs on your computer and does not send your account information anywhere. It
+makes a dated backup before changing Proton VPN's settings.
+
+When asking for help, do not share `UserSettings*.json` files, the
+`DiscordVpnSyncBackups` folder or `launcher-config.json`. If you share a log, hide the
+username and folder paths in it first.
+
+---
+
+This is an unofficial project and is not affiliated with Proton AG, Discord, Roblox
+Corporation or Equicord. A future Proton VPN update may require a launcher update. The
+download counter includes automatic updates and repeat downloads. License:
+[MIT](./LICENSE).

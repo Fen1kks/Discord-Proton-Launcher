@@ -2,83 +2,186 @@
 
 [![Sürüm indirmeleri](https://img.shields.io/github/downloads/Fen1kks/Discord-Proton-Launcher/total?label=indirme)](https://github.com/Fen1kks/Discord-Proton-Launcher/releases)
 
-Sayaç, sürüm dosyalarının indirilme sayısını gösterir; tekrar indirmeler ve otomatik güncellemeler dahildir. Tekil kullanıcı sayısı değildir.
+[English](./README.md)
 
-Discord yeni bir sürümlü `app-*` klasörüne taşındığında Proton VPN split tunneling
-uygulama yolunu otomatik eşleyen, resmi olmayan bir Windows başlatıcısıdır.
-Her iki paket ayrıca Roblox güncellemelerinden sonra isteğe bağlı VPN yolu
-eşitleme desteği sunar.
+Discord her güncellendiğinde Proton VPN'in uygulama listesindeki Discord kaydı
+eskir ve Discord VPN'den geçmemeye başlar. Bu başlatıcı kaydı sizin yerinize
+günceller: Discord'u normal kısayolu yerine bununla açarsınız, gerisini o halleder.
+İsterseniz aynı işi Roblox için de yapar.
 
-Bu proje Proton AG, Discord, Roblox Corporation veya Equicord ile bağlantılı/resmi değildir. Proton
-VPN'in dahili ayar dosyasını düzenlediği için gelecekteki Proton sürümlerinde
-uyumluluk güncellemesi gerekebilir. Her ayar değişikliğinden önce tarihli yedek
-alır.
+- [Hangi paketi indirmeliyim?](#hangi-paketi-indirmeliyim)
+- [Kurulum](#kurulum)
+- [Günlük kullanım](#günlük-kullanım)
+- [Roblox](#roblox)
+- [Güncellemeler](#güncellemeler)
+- [Developer-Equicord](#developer-equicord)
+- [Sorun giderme](#sorun-giderme)
+- [Gizlilik](#gizlilik)
 
-## Hangi edition'ı kullanmalıyım?
+## Hangi paketi indirmeliyim?
 
-### Standard — çoğu kullanıcı için önerilen
+| Durumunuz | Paket |
+| --- | --- |
+| Normal Discord kullanıyorum | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| Equicord kullanıyorum ama kaynak kodunu değiştirmiyorum | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| Yalnızca Roblox için kullanacağım | [Standard](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Standard.zip) |
+| Kendi Equicord fork'umu kaynaktan derliyorum | [Developer-Equicord](https://github.com/Fen1kks/Discord-Proton-Launcher/releases/latest/download/Discord-Proton-Launcher-Developer-Equicord.zip) |
 
-[`Standard`](./Standard) edition'ı seçin:
+Emin değilseniz **Standard** paketini indirin.
 
-- Normal Discord kullanıyorsanız veya
-- Equicord kullanıyor fakat kaynak kodunu değiştirmiyor/build etmiyorsanız.
+## Kurulum
 
-Equicord normal Equicord güncellemelerini zaten kendisi yönetir. Standard edition
-Discord'un sürümlü EXE yolunu ve Proton VPN kaydını yönetir; isteğe bağlı Roblox
-desteğini de içerir.
+Windows 10 veya 11, masaüstü Discord uygulaması ve oturum açılmış Proton VPN gerekir.
+Yalnızca Roblox için kullanacaksanız Discord gerekmez.
 
-### Developer-Equicord — yalnızca özel fork geliştiricileri
+### 1. Proton VPN'i ayarlayın
 
-[`Developer-Equicord`](./Developer-Equicord) edition'ı yalnızca şu durumlarda
-seçin:
+Bunu bir kez yapmanız yeterli:
 
-- Equicord kaynak kodunu değiştiriyorsanız
-- Kendi Equicord fork'unuzu tutuyorsanız
-- Equicord'u kaynaktan build ve inject ediyorsanız
-- Upstream Equicord değişikliklerini kişisel commit'lerinize merge ediyorsanız
+1. Proton VPN'de **Settings > Split Tunneling** bölümünü açıp özelliği etkinleştirin.
+2. **Only included apps go through VPN** (yalnızca eklenen uygulamalar VPN'den
+   geçsin) modunu seçin.
+3. Uygulama listesine Discord'u ekleyin. Dosya şu klasördedir:
 
-Bu edition yapılandırılabilir upstream fetch/merge, dependency kurulumu, build,
-inject onarımı ve Proton VPN yol senkronizasyonunu birlikte yapar.
+   ```text
+   %LocalAppData%\Discord\app-*\Discord.exe
+   ```
 
-> Emin değilseniz Standard edition'ı kullanın.
+   `app-*` klasörünün adında Discord'un sürüm numarası yazar. Bir üst klasördeki
+   `Update.exe` dosyasını eklemeyin.
 
-## İsteğe bağlı Roblox desteği
+### 2. Başlatıcıyı kurun
 
-| Kullanım | Çalıştırılacak dosya | Ne yapar? |
-| --- | --- | --- |
-| Discord / normal Equicord | `Standard/DiscordLauncher.bat` | Discord'u açar ve VPN yolunu eşitler; Proton'da zaten kayıtlıysa Roblox yolunu da günceller. |
-| Özel Equicord fork'u | `Developer-Equicord/EquicordLauncher.bat` | Geliştirici işlemlerini ve aynı VPN yolu eşitlemesini yapar. |
-| Yalnızca Roblox | `Standard/RobloxVpnSync.bat` | Roblox VPN kaydını ekler veya günceller; Discord gerektirmez ve açmaz. |
+1. İndirdiğiniz ZIP'i kalıcı bir klasöre çıkarın. Dosyaları birbirinden ayırmayın.
+2. Proton VPN'e bağlanın.
+3. `DiscordLauncher.bat` dosyasına çift tıklayın. Discord açıksa kapanıp yeniden açılır.
+4. Pencerede `[TAMAM]` yazısını gördüyseniz kurulum bitmiştir.
 
-**Roblox kullanmıyorsanız hiçbir değişiklik yapmanız gerekmiyor.** Mevcut Discord
-başlatıcınızı kullanmaya devam edin. Roblox kurulu değilse bu adım atlanır;
-kurulu olsa bile Proton listesinde yoksa Discord başlatıcısı onu otomatik eklemez.
+Dosyaları yönetici olarak çalıştırmayın. Windows ilk açılışta uyarı gösterebilir.
 
-Roblox güncellemesi bittikten sonra oyuna girmeden önce `RobloxVpnSync.bat`
-dosyasını çalıştırın. Bu dosya her iki pakette de bulunur; aynı klasördeki
-`vpn_sync.ps1` ile birlikte tutulmalıdır. Tek başına Roblox eşitlemesi Discord,
-Git, Node.js veya pnpm gerektirmez.
+## Günlük kullanım
 
-Proton VPN'de split tunneling etkin ve yalnızca listedeki uygulamaların VPN
-kullanacağı mod seçili olmalıdır. Salt okunur kontrol için
-`RobloxVpnSync.bat -WhatIf` kullanın. Betik Roblox'u açmaz ve arka planda güncelleme
-izlemez. Yol değiştiğinde ayarlar yedeklenir; Proton açıksa yeniden başlatılır.
+| Dosya | Ne zaman kullanılır? |
+| --- | --- |
+| `DiscordBaslat.vbs` | Discord'u her gün açmak için. Pencere göstermez. |
+| `DiscordLauncher.bat` | İlk kurulumda veya sorun olduğunda. İlerlemeyi ve hataları gösterir. |
+| `RobloxVpnSync.bat` | Roblox güncellendikten sonra, oyuna girmeden önce. |
+| `GuncellemeleriDenetle.bat` | Başlatıcının yeni sürümünü beklemeden kurmak için. |
 
-Yeni sürüm, `%LocalAppData%\Roblox\Versions` altındaki `RobloxPlayerBeta.exe`
-dosyalarının sayısal sürüm bilgisi karşılaştırılarak seçilir. Klasör adları sürüm
-sırasını belirtmez. Sürümler eşitse klasörün son değiştirilme tarihi kullanılır;
-oyuncu dosyası bulunmayan klasörler atlanır.
+Developer-Equicord paketinde `DiscordLauncher.bat` yerine `EquicordLauncher.bat` bulunur.
 
-## Otomatik başlatıcı güncellemeleri
+Discord'u açarken Proton VPN bağlı olmalıdır. Bağlı değilse başlatıcı bir dakika kadar
+bekler, yine bağlantı yoksa Discord'u açmaz. GoodbyeDPI kullanıyorsanız ve açıksa
+Discord VPN olmadan da açılır.
 
-1.1.0 paketinden itibaren BAT/VBS ile açılışta günde bir kez kararlı sürüm
-kontrol edilir. Doğrulanmış yeni paket otomatik etkinleştirilir; ayarlar ve
-kısayollar korunur. İnternet veya indirme hatasında mevcut sürüm kullanılır.
-Eski kullanıcıların bu özelliği içeren paketi bir kez elle indirmesi gerekir.
-[Güncelleme davranışı ve sürüm yayınlama](./UPDATING.md).
+Discord güncellendiyse Proton VPN yeniden başlatılabilir. Bağlantıyı kesip yeniden
+bağlanmanızı isteyen bir pencere çıkarsa önce Proton VPN'de bunu yapın, sonra
+**Tamam**'a basın.
+
+### Masaüstü ve görev çubuğu kısayolu
+
+1. Masaüstüne sağ tıklayıp **Yeni > Kısayol** seçin.
+2. Konum olarak, kendi klasör yolunuzla şunu yazın:
+
+   ```text
+   C:\Windows\System32\wscript.exe "C:\PAKET-KLASÖRÜ\DiscordBaslat.vbs"
+   ```
+
+3. Kısayola `Discord` adını verin.
+4. Discord simgesi için **Özellikler > Simge Değiştir** bölümünde
+   `%LocalAppData%\Discord\Update.exe` dosyasını seçin.
+5. Kısayola sağ tıklayıp görev çubuğuna sabitleyin ve eski Discord simgesini kaldırın.
+
+Paket klasörünü taşırsanız kısayoldaki yolu da değiştirin.
+
+## Roblox
+
+Roblox kullanmıyorsanız bu bölümü atlayabilirsiniz.
+
+Roblox güncellemesi bittikten sonra, oyuna girmeden önce `RobloxVpnSync.bat`
+dosyasına çift tıklayın. Roblox'u Proton VPN listesine ekler veya kaydını günceller,
+ama oyunu açmaz. Proton VPN'deki split tunneling ayarı yukarıdaki gibi olmalıdır.
+
+Roblox bir kez listeye eklendikten sonra Discord'u bu başlatıcıyla her açtığınızda
+onun kaydı da yenilenir. Listede yoksa Discord başlatıcısı kendiliğinden eklemez.
+
+## Güncellemeler
+
+**Otomatik:** Başlatıcı, siz onu açtığınızda günde en fazla bir kez yeni sürüm arar
+ve bulursa kurar. Arka planda çalışmaz.
+
+**Hemen güncellemek için:** `GuncellemeleriDenetle.bat` dosyasına çift tıklayın.
+Yeni sürüm varsa hemen kurar ve sonucu gösterir. Discord'u veya Roblox'u açmaz.
+
+Ayarlarınız ve kısayollarınız korunur. Güncelleme başarısız olursa mevcut sürümle
+devam edersiniz. Paket klasöründeki `.updates` klasörünü ve ilk kurulum dosyalarını
+silmeyin.
+
+1.1.0'dan eski bir sürüm kullanıyorsanız yeni paketi bir kez elle indirin.
+GitHub'daki **Code > Download ZIP** ile indirilen dosyalar yerine yukarıdaki paket
+bağlantılarını kullanın. Ayrıntılar: [UPDATING.md](./UPDATING.md).
+
+## Developer-Equicord
+
+Bu paket yalnızca kendi Equicord fork'unu kaynaktan derleyenler içindir. Ek olarak
+Git, Node.js 22 veya üzeri, pnpm ve ana Equicord deposunu gösteren bir remote'u
+olan yerel fork'unuz gerekir.
+
+1. Proton VPN'i [yukarıdaki gibi](#1-proton-vpni-ayarlayın) ayarlayın.
+2. `EquicordLauncher.bat` dosyasını çalıştırın.
+3. Sorulduğunda fork'unuzun klasörünü, remote adını ve branch adını girin.
+   Son ikisi için varsayılanlar `upstream` ve `main`'dir.
+
+Her açılışta Equicord'daki yenilikler fork'unuza alınır, gerekiyorsa derleme yapılır,
+Equicord'un Discord'a bağlantısı onarılır ve Discord açılır. Değişiklikler GitHub'a
+gönderilmez.
+
+- **Çakışma çıkarsa:** Birleştirme geri alınır, Discord önceki kodla açılır ve uyarı
+  gösterilir. Çakışmayı kendi deponuzda çözün.
+- **Depo, remote veya branch değiştirmek için:** `launcher-config.json` dosyasını silip
+  başlatıcıyı yeniden çalıştırın.
+
+## Sorun giderme
+
+| Sorun | Çözüm |
+| --- | --- |
+| `DiscordBaslat.vbs` ile Discord açılmıyor | Paketinizdeki `DiscordLauncher.bat` veya `EquicordLauncher.bat` dosyasını çalıştırıp mesajı okuyun. |
+| Split Tunneling etkin değil veya modu yanlış | [Proton VPN ayarlarını](#1-proton-vpni-ayarlayın) kontrol edin. |
+| Proton VPN bağlanmadığı için Discord açılmadı | Proton VPN'e bağlanın veya GoodbyeDPI'ı açın, sonra başlatıcıyı tekrar çalıştırın. |
+| Discord güncelleme sunucusuna ulaşamıyor | Proton VPN bağlantısını kesip yeniden bağlanın, başlatıcıyı tekrar çalıştırın. |
+| Başlatıcı zaten çalışıyor | Önceki açılışın bitmesini bekleyip tekrar deneyin. |
+| Roblox VPN'den geçmiyor | Roblox'u kapatın, `RobloxVpnSync.bat` dosyasını çalıştırın ve oyunu yeniden açın. |
+
+Hiçbir şeyi değiştirmeden kontrol yapmak için paket klasöründe bir terminal açın ve
+ilgili komutu çalıştırın:
+
+```powershell
+.\DiscordLauncher.bat -CheckOnly
+```
+
+```powershell
+.\EquicordLauncher.bat -CheckOnly
+```
+
+```powershell
+.\RobloxVpnSync.bat -WhatIf
+```
+
+Discord başlatıcılarının son 5 kaydı paket klasöründeki `logs` klasöründedir. Sorun
+çözülmezse [GitHub'da bildirin](https://github.com/Fen1kks/Discord-Proton-Launcher/issues).
 
 ## Gizlilik
 
-Proton VPN `UserSettings*.json` dosyalarını veya yedeklerini GitHub'a yüklemeyin.
-Bu dosyalar hesap/bağlantı bilgileri içerebilir. Loglar yerel Windows kullanıcı
-adı ve klasör yollarını gösterebilir, bu yüzden paylaşmadan önce bunları gizleyin.
+Başlatıcı bilgisayarınızda çalışır ve hesap bilgilerinizi hiçbir yere göndermez.
+Proton VPN ayarlarını değiştirmeden önce tarihli bir yedek alır.
+
+Yardım isterken `UserSettings*.json` dosyalarını, `DiscordVpnSyncBackups` klasörünü
+veya `launcher-config.json` dosyasını paylaşmayın. Log paylaşacaksanız içindeki
+kullanıcı adını ve klasör yollarını gizleyin.
+
+---
+
+Bu proje resmî değildir; Proton AG, Discord, Roblox Corporation veya Equicord ile
+bağlantısı yoktur. Gelecekteki bir Proton VPN güncellemesi, başlatıcının da
+güncellenmesini gerektirebilir. İndirme sayacı otomatik güncellemeleri ve tekrar
+indirmeleri de sayar. Lisans: [MIT](./LICENSE).
